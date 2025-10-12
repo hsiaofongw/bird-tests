@@ -14,8 +14,9 @@ ip l add veth1 netns $pidBird1 type veth peer name veth1 netns $pidBird2
 docker exec bird1 ip l set veth1 up
 docker exec bird2 ip l set veth1 up
 
-docker exec bird1 ip addr add 10.1.9.1/24 dev veth1
-docker exec bird2 ip addr add 10.1.9.2/24 dev veth1
+docker exec bird1 ip addr add 10.1.9.1 peer 10.1.9.2 dev veth1
+docker exec bird2 ip addr add 10.1.9.2 peer 10.1.9.1 dev veth1
+
 docker exec bird1 ip addr add 2001:db8:1::1/64 dev veth1
 docker exec bird2 ip addr add 2001:db8:2::1/64 dev veth1
 

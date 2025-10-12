@@ -4,7 +4,7 @@ networks:
     driver: bridge
 services:
   bird1:
-    image: bird:2.17.1
+    image: bird:3.1.2
     container_name: bird1
     hostname: bird1
     networks:
@@ -13,6 +13,7 @@ services:
       - ./bird1:/usr/local/etc/bird
     cap_add:
       - NET_ADMIN
+      - SYS_ADMIN
     command:
       - bird
       - "-d"
@@ -21,7 +22,7 @@ services:
     stdin_open: true
     tty: true
   bird2:
-    image: bird:2.17.1
+    image: bird:3.1.2
     container_name: bird2
     hostname: bird2
     networks:
@@ -30,6 +31,7 @@ services:
       - ./bird2:/usr/local/etc/bird
     cap_add:
       - NET_ADMIN
+      - SYS_ADMIN
     command:
       - bird
       - "-d"
