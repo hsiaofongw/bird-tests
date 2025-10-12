@@ -1,0 +1,32 @@
+services:
+  bird1:
+    image: bird:2.17.1
+    container_name: bird1
+    hostname: bird1
+    volumes:
+      - ./bird1:/usr/local/etc/bird
+    cap_add:
+      - NET_ADMIN
+    command:
+      - bird
+      - "-d"
+      - "-c"
+      - "/usr/local/etc/bird/bird.conf"
+    stdin_open: true
+    tty: true
+  bird2:
+    image: bird:2.17.1
+    container_name: bird2
+    hostname: bird2
+    volumes:
+      - ./bird2:/usr/local/etc/bird
+    cap_add:
+      - NET_ADMIN
+    command:
+      - bird
+      - "-d"
+      - "-c"
+      - "/usr/local/etc/bird/bird.conf"
+    stdin_open: true
+    tty: true
+
