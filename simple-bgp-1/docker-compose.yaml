@@ -1,8 +1,14 @@
+networks:
+  stub:
+    name: stub
+    driver: bridge
 services:
   bird1:
     image: bird:2.17.1
     container_name: bird1
     hostname: bird1
+    networks:
+      - stub
     volumes:
       - ./bird1:/usr/local/etc/bird
     cap_add:
@@ -18,6 +24,8 @@ services:
     image: bird:2.17.1
     container_name: bird2
     hostname: bird2
+    networks:
+      - stub
     volumes:
       - ./bird2:/usr/local/etc/bird
     cap_add:
