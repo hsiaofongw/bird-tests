@@ -1,0 +1,23 @@
+networks:
+  stub:
+    name: stub
+    driver: bridge
+services:
+  bird1:
+    image: bird:3.1.2
+    container_name: bird1
+    hostname: bird1
+    networks:
+      - stub
+    volumes:
+      - ./bird.conf:/usr/local/etc/bird/bird.conf:ro
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+    command:
+      - bird
+      - "-d"
+      - "-c"
+      - "/usr/local/etc/bird/bird.conf"
+    stdin_open: true
+    tty: true
