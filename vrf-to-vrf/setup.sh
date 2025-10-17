@@ -22,8 +22,8 @@ docker exec bird1 ip l set veth2 master vrf102
 docker exec bird1 ip l set veth1 up
 docker exec bird1 ip l set veth2 up
 
-docker exec bird1 ip addr add 10.1.9.1 peer 10.1.9.2 dev veth1
-docker exec bird1 ip addr add 10.1.9.2 peer 10.1.9.1 dev veth2
+docker exec bird1 ip addr add fe80::1/64 dev veth1
+docker exec bird1 ip addr add fe80::2/64 dev veth2
 
 docker exec bird1 ip addr add 2001:db8:1::1/64 dev veth1
 docker exec bird1 ip addr add 2001:db8:2::1/64 dev veth2
